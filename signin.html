@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>American Express Replica</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #333;
+    }
+    /* Top nav */
+    .top-nav {
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+    }
+    .top-nav .links {
+      display: flex;
+      gap: 20px;
+    }
+    .top-nav a {
+      text-decoration: none;
+      color: #0077c5;
+      font-weight: bold;
+    }
+    .top-nav .login {
+      background: #0077c5;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+    /* Layout */
+    .container {
+      display: flex;
+    }
+    .sidebar {
+      width: 200px;
+      background: #f9f9f9;
+      border-right: 1px solid #ddd;
+      padding: 20px;
+    }
+    .sidebar button {
+      display: block;
+      margin: 15px 0;
+      padding: 10px;
+      width: 100%;
+      border: 1px solid #ddd;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+    }
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+    .banner {
+      margin-bottom: 20px;
+    }
+    .banner img {
+      width: 100%;
+      border-radius: 6px;
+    }
+    /* Grid cards */
+    .grid {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    .grid .card {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      text-align: center;
+      padding: 20px;
+    }
+    .grid .card img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      background: #0077c5;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    /* Footer */
+    footer {
+      background: #f5f5f5;
+      border-top: 1px solid #ddd;
+      padding: 30px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    footer .col {
+      flex: 1 1 200px;
+      margin: 10px;
+    }
+    footer a {
+      display: block;
+      color: #0077c5;
+      margin: 5px 0;
+      text-decoration: none;
+    }
+    footer .socials {
+      margin-top: 20px;
+    }
+    footer .socials img {
+      width: 24px;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <div class="top-nav">
+    <div class="logo"><img src="logo.png" alt="Amex Logo" height="30"></div>
+    <div class="links">
+      <a href="#">My Account</a>
+      <a href="#">Cards</a>
+      <a href="#">Banking</a>
+      <a href="#">Travel</a>
+      <a href="#">Rewards & Benefits</a>
+      <a href="#">Business</a>
+    </div>
+    <div>
+      <a href="#" class="login">Log In</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <button>Credit Cards</button>
+      <button>High Yield Savings</button>
+      <button>Personal Loans</button>
+      <button>Checking Account</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <div class="banner">
+        <img src="banner1.jpg" alt="Promo Banner">
+      </div>
+      <div class="banner">
+        <img src="banner2.jpg" alt="Platinum Card">
+      </div>
+
+      <h2>More to Explore</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="gift.jpg" alt="Gift">
+          <p>Find the perfect Gift Card. Terms apply.</p>
+          <button class="btn">Explore Amex Gift Cards</button>
+        </div>
+        <div class="card">
+          <img src="travel.jpg" alt="Travel">
+          <p>Get More When You Get Away.</p>
+          <button class="btn">Explore Amex Travel</button>
+        </div>
+        <div class="card">
+          <img src="events.jpg" alt="Events">
+          <p>Enjoy more at the events you love</p>
+          <button class="btn">Explore Amex Experiences</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <p>Places to Use Your Card</p>
+          <button class="btn">Explore Now</button>
+        </div>
+        <div class="card">
+          <p>FICO® Score and Insights</p>
+          <button class="btn">Enroll Now</button>
+        </div>
+        <div class="card">
+          <p>Customer Service</p>
+          <button class="btn">See all FAQs</button>
+        </div>
+      </div>
+
+      <div class="banner">
+        <img src="amex175.jpg" alt="AMEX 175 years">
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="col">
+      <h4>About</h4>
+      <a href="#">About American Express</a>
+      <a href="#">Newsroom</a>
+      <a href="#">Investor Relations</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="col">
+      <h4>Products & Services</h4>
+      <a href="#">Credit Cards</a>
+      <a href="#">Business Credit Cards</a>
+      <a href="#">View All Gift Cards</a>
+    </div>
+    <div class="col">
+      <h4>Links You May Like</h4>
+      <a href="#">Membership Rewards</a>
+      <a href="#">FICO® Score and Insights</a>
+      <a href="#">Refer a Friend</a>
+    </div>
+    <div class="col">
+      <h4>Additional Information</h4>
+      <a href="#">Credit Intel</a>
+      <a href="#">Supplier Code of Conduct</a>
+      <a href="#">FAQs</a>
+    </div>
+    <div class="socials">
+      <img src="fb.png" alt="Facebook">
+      <img src="x.png" alt="X">
+      <img src="ig.png" alt="Instagram">
+      <img src="in.png" alt="LinkedIn">
+      <img src="yt.png" alt="YouTube">
+    </div>
+  </footer>
+</body>
+</html>

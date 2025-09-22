@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American Express - Log In</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --amex-blue: #006FCF;
+            --amex-dark-blue: #004c99;
+            --amex-light-blue: #f0f8ff;
+            --amex-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--amex-gray);
+        }
+
+        /* Header Styles */
+        .top-header {
+            background-color: var(--amex-blue);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .main-header {
+            background-color: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 10px 0;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+        }
+
+        .nav-link {
+            color: #333;
+            font-weight: 500;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            color: var(--amex-blue);
+        }
+
+        .login-btn {
+            background-color: var(--amex-blue);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .login-btn:hover {
+            background-color: var(--amex-dark-blue);
+        }
+
+        /* Main Content */
+        .login-container {
+            padding: 40px 0;
+            min-height: 70vh;
+        }
+
+        .login-form-container {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--amex-blue);
+            box-shadow: 0 0 0 3px rgba(0, 111, 207, 0.1);
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--amex-blue);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: white;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--amex-blue);
+            box-shadow: 0 0 0 3px rgba(0, 111, 207, 0.1);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .remember-me input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .login-submit-btn {
+            width: 100%;
+            background-color: var(--amex-blue);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-submit-btn:hover {
+            background-color: var(--amex-dark-blue);
+        }
+
+        .login-links {
+            margin-top: 25px;
+        }
+
+        .login-link {
+            display: block;
+            color: var(--amex-blue);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        /* App Download Section */
+        .app-download-section {
+            background: linear-gradient(135deg, var(--amex-blue), var(--amex-dark-blue));
+            color: white;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            height: fit-content;
+        }
+
+        .app-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .app-subtitle {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .app-description {
+            font-size: 14px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .download-btn {
+            background-color: white;
+            color: var(--amex-blue);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .download-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .phone-mockup {
+            width: 120px;
+            height: 200px;
+            background: linear-gradient(45deg, #333, #555);
+            border-radius: 20px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-screen {
+            position: absolute;
+            top: 20px;
+            left: 15px;
+            right: 15px;
+            bottom: 20px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            color: #333;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #f8f9fa;
+            padding: 50px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer-section {
+            margin-bottom: 30px;
+        }
+
+        .footer-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .footer-link {
+            display: block;
+            color: var(--amex-blue);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--amex-blue);
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--amex-dark-blue);
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .country-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-form-container {
+                padding: 20px;
+            }
+            
+            .app-download-section {
+                margin-top: 30px;
+            }
+        }
+
+        /* Animation for form validation */
+        .form-control.error {
+            border-color: #dc3545;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-header">
+            <div class="container">
+                <div class="d-flex justify-content-end">
+                    <span>FDIC insured. Backed by the full faith and credit of the U.S. Government</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-header">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div class="logo me-4">
+                            <a href="index.html" style="text-decoration: none;">
+                                <svg width="120" height="40" viewBox="0 0 120 40" fill="none">
+                                    <rect width="120" height="40" fill="#006FCF"/>
+                                    <text x="10" y="25" fill="white" font-family="Arial" font-weight="bold" font-size="14">AMERICAN EXPRESS</text>
+                                </svg>
+                            </a>
+                        </div>
+                        <nav class="d-none d-md-flex">
+                            <a href="index.html" class="nav-link">My Account</a>
+                            <a href="#" class="nav-link">Cards</a>
+                            <a href="#" class="nav-link">Banking</a>
+                            <a href="#" class="nav-link">Travel</a>
+                            <a href="#" class="nav-link">Rewards & Benefits</a>
+                            <a href="#" class="nav-link">Business</a>
+                        </nav>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="fas fa-search" style="color: #666;"></i>
+                        <span style="color: var(--amex-blue); font-size: 14px;">Customer Service</span>
+                        <button class="login-btn" onclick="window.location.href='login.html'">Log In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container login-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-6">
+                <div class="login-form-container">
+                    <h1 class="login-title">Log In to My Account</h1>
+                    
+                    <form id="loginForm" novalidate>
+                        <div class="form-group">
+                            <label for="userId" class="form-label">User ID</label>
+                            <input type="text" id="userId" name="userId" class="form-control" required>
+                            <div class="invalid-feedback">Please enter your User ID</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="password-field">
+                                <input type="password" id="password" name="password" class="form-control" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword()">Show</button>
+                            </div>
+                            <div class="invalid-feedback">Please enter your password</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="accountType" class="form-label">Account Type</label>
+                            <select id="accountType" name="accountType" class="form-select" required>
+                                <option value="">Cards and Banking</option>
+                                <option value="personal-cards">Personal Cards</option>
+                                <option value="business-cards">Business Cards</option>
+                                <option value="banking">Banking</option>
+                                <option value="corporate">Corporate</option>
+                            </select>
+                        </div>
+                        
+                        <div class="remember-me">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <label for="rememberMe">Remember Me</label>
+                        </div>
+                        
+                        <button type="submit" class="login-submit-btn">
+                            <span class="btn-text">Log In</span>
+                        </button>
+                    </form>
+                    
+                    <div class="login-links">
+                        <a href="#" class="login-link">Forgot User ID or Password?</a>
+                        <a href="#" class="login-link">Create New Online Account</a>
+                        <a href="#" class="login-link">Confirm Card Received</a>
+                        <a href="#" class="login-link">Visit Our Security Center</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-5 offset-lg-1">
+                <div class="app-download-section">
+                    <div class="app-title">Access your account on the go.</div>
+                    <div class="app-subtitle">Download the Amex® App to manage your Card account, anywhere, anytime.</div>
+                    
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <i class="fas fa-credit-card" style="font-size: 20px; color: var(--amex-blue); margin-bottom: 10px;"></i>
+                            <div style="text-align: center;">
+                                <div style="font-weight: bold;">Amex App</div>
+                                <div style="font-size: 8px;">Account Access</div>
+                                <div style="margin-top: 10px;">
+                                    <div style="width: 60px; height: 3px; background: var(--amex-blue); margin: 2px auto;"></div>
+                                    <div style="width: 40px; height: 3px; background: #ccc; margin: 2px auto;"></div>
+                                    <div style="width: 50px; height: 3px; background: #ccc; margin: 2px auto;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="app-description">
+                        Manage your account, make payments, view statements, and more.
+                    </div>
+                    
+                    <button class="download-btn">
+                        <i class="fas fa-download" style="margin-right: 8px;"></i>
+                        Download Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <div class="footer-title">About</div>
+                        <a href="#" class="footer-link">About American Express</a>
+                        <a href="#" class="footer-link">Newsroom</a>
+                        <a href="#" class="footer-link">Investor Relations</a>
+                        <a href="#" class="footer-link">Careers</a>
+                        <a href="#" class="footer-link">Global Network</a>
+                        <a href="#" class="footer-link">Contact Us</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <div class="footer-title">Products & Services</div>
+                        <a href="#" class="footer-link">Credit Cards</a>
+                        <a href="#" class="footer-link">Business Credit Cards</a>
+                        <a href="#" class="footer-link">Corporate Programs</a>
+                        <a href="#" class="footer-link">View All Gift Cards</a>
+                        <a href="#" class="footer-link">Savings Accounts & CDs</a>
+                        <a href="#" class="footer-link">Download the App</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <div class="footer-title">Links You May Like</div>
+                        <a href="#" class="footer-link">Membership Rewards</a>
+                        <a href="#" class="footer-link">FICO® Score and Insights</a>
+                        <a href="#" class="footer-link">CreditSecure®</a>
+                        <a href="#" class="footer-link">Accept Amex Cards</a>
+                        <a href="#" class="footer-link">Refer A Friend</a>
+                        <a href="#" class="footer-link">SpendSmart®</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <div class="footer-title">Additional Information</div>
+                        <a href="#" class="footer-link">Credit Intel – Financial Education Center</a>
+                        <a href="#" class="footer-link">Supplier Code of Conduct</a>
+                        <a href="#" class="footer-link">Credit Score 101</a>
+                        <a href="#" class="footer-link">Frequently Asked Questions</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div style="font-size: 18px; font-weight: bold; color: var(--amex-blue); margin-bottom: 20px;">
+                        AMERICAN EXPRESS
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="country-selector">
+                        <i class="fas fa-flag-usa"></i>
+                        <span>United States</span>
+                        <a href="#" style="color: var(--amex-blue); text-decoration: none; font-size: 14px;">Change Country</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="d-flex flex-wrap gap-3 mb-3">
+                            <a href="#" class="footer-link">Terms of Service</a>
+                            <a href="#" class="footer-link">Privacy Center</a>
+                            <a href="#" class="footer-link">Do Not Sell or Share My Personal Information</a>
+                            <a href="#" class="footer-link">AdChoices</a>
+                            <a href="#" class="footer-link">Security Center</a>
+                            <a href="#" class="footer-link">Card Agreements</a>
+                            <a href="#" class="footer-link">Servicemember Benefits</a>
+                            <a href="#" class="footer-link">Site Map</a>
+                        </div>
+                        <p>All users of our online services are subject to our Privacy Statement and agree to be bound by the Terms of Service. Please review.</p>
+                        <p>© 2025 American Express. All rights reserved</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form validation and submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userId = document.getElementById('userId');
+            const password = document.getElementById('password');
+            const accountType = document.getElementById('accountType');
+            
+            // Reset previous validation states
+            clearValidation();
+            
+            let isValid = true;
+            
+            // Validate User ID
+            if (!userId.value.trim()) {
+                showError(userId, 'Please enter your User ID');
+                isValid = false;
+            }
+            
+            // Validate Password
+            if (!password.value.trim()) {
+                showError(password, 'Please enter your password');
+                isValid = false;
+            }
+            
+            // Validate Account Type
+            if (!accountType.value) {
+                showError(accountType, 'Please select an account type');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show loading state
+                showLoading();
+                
+                // Simulate login process
+                setTimeout(() => {
+                    hideLoading();
+                    // Redirect to main page or dashboard
+                    alert('Login successful! Redirecting to your account...');
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        });
+        
+        function showError(field, message) {
+            field.classList.add('error');
+            const feedback = field.parentNode.querySelector('.invalid-feedback');
+            if (feedback) {
+                feedback.textContent = message;
+                feedback.style.display = 'block';
+            }
+        }
+        
+        function clearValidation() {
+            const fields = document.querySelectorAll('.form-control, .form-select');
+            fields.forEach(field => {
+                field.classList.remove('error');
+                const feedback = field.parentNode.querySelector('.invalid-feedback');
+                if (feedback) {
+                    feedback.style.display = 'none';
+                }
+            });
+        }
+        
+        function showLoading() {
+            const button = document.querySelector('.login-submit-btn');
+            const btnText = button.querySelector('.btn-text');
+            
+            button.classList.add('loading');
+            btnText.innerHTML = '<span class="spinner"></span>Signing In...';
+        }
+        
+        function hideLoading() {
+            const button = document.querySelector('.login-submit-btn');
+            const btnText = button.querySelector('.btn-text');
+            
+            button.classList.remove('loading');
+            btnText.textContent = 'Log In';
+        }
+        
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const toggleButton = document.querySelector('.password-toggle');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleButton.textContent = 'Hide';
+            } else {
+                passwordField.type = 'password';
+                toggleButton.textContent = 'Show';
+            }
+        }
+        
+        // Clear validation on input
+        document.querySelectorAll('.form-control, .form-select').forEach(field => {
+            field.addEventListener('input', function() {
+                if (this.classList.contains('error')) {
+                    this.classList.remove('error');
+                    const feedback = this.parentNode.querySelector('.invalid-feedback');
+                    if (feedback) {
+                        feedback.style.display = 'none';
+                    }
+                }
+            });
+        });
+        
+        // Mobile menu functionality
+        function createMobileMenu() {
+            const mobileMenuBtn = document.createElement('button');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            mobileMenuBtn.className = 'btn btn-outline-primary d-md-none';
+            mobileMenuBtn.style.marginRight = '10px';
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                const nav = document.querySelector('.main-header nav');
+                if (nav.style.display === 'none' || nav.style.display === '') {
+                    nav.style.display = 'block';
+                    nav.style.position = 'absolute';
+                    nav.style.top = '100%';
+                    nav.style.left = '0';
+                    nav.style.right = '0';
+                    nav.style.backgroundColor = 'white';
+                    nav.style.padding = '20px';
+                    nav.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                    nav.style.flexDirection = 'column';
+                } else {
+                    nav.style.display = 'none';
+                }
+            });
+            
+            document.querySelector('.main-header .d-flex.align-items-center:last-child').prepend(mobileMenuBtn);
+        }
+        
+        // Initialize mobile menu for smaller screens
+        if (window.innerWidth < 768) {
+            createMobileMenu();
+        }
+        
+        // Console log for development
+        console.log('American Express Login Page - Semester Project');
+        console.log('Features: Form Validation, Password Toggle, Loading States');
+        console.log('Connected to main page via navigation links');
+    </script>
+</body>
+</html>

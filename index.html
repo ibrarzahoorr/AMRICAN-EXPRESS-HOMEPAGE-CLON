@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American Express - Personal & Business Cards, Banking & Travel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --amex-blue: #006FCF;
+            --amex-dark-blue: #004c99;
+            --amex-light-blue: #f0f8ff;
+            --amex-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Styles */
+        .top-header {
+            background-color: var(--amex-blue);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .main-header {
+            background-color: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 10px 0;
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+        }
+
+        .nav-link {
+            color: #333;
+            font-weight: 500;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            color: var(--amex-blue);
+        }
+
+        .login-btn {
+            background-color: var(--amex-blue);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .login-btn:hover {
+            background-color: var(--amex-dark-blue);
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            background-color: var(--amex-gray);
+            padding: 15px 0;
+        }
+
+        .tab-nav-item {
+            background: none;
+            border: none;
+            padding: 15px 30px;
+            color: #666;
+            font-weight: 500;
+            margin-right: 2px;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-nav-item.active {
+            background-color: white;
+            color: var(--amex-blue);
+            border-bottom: 3px solid var(--amex-blue);
+        }
+
+        .tab-nav-item:hover:not(.active) {
+            background-color: #e8f4fd;
+            color: var(--amex-blue);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--amex-gray);
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-item:hover {
+            background-color: #e8f4fd;
+            color: var(--amex-blue);
+        }
+
+        .sidebar-icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            background-color: var(--amex-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px;
+        }
+
+        .promo-banner {
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, var(--amex-blue), var(--amex-dark-blue));
+        }
+
+        .banner-content {
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            z-index: 2;
+        }
+
+        .banner-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .banner-subtitle {
+            font-size: 16px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .explore-btn {
+            background-color: white;
+            color: var(--amex-blue);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .platinum-banner {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+        }
+
+        .platinum-banner .banner-title {
+            font-size: 24px;
+        }
+
+        .platinum-banner .banner-subtitle {
+            font-size: 14px;
+        }
+
+        /* Explore Section */
+        .explore-section {
+            margin: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #666;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .explore-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .explore-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .explore-card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .explore-card-body {
+            padding: 20px;
+        }
+
+        .explore-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .explore-card-btn {
+            width: 100%;
+            background: none;
+            border: 2px solid var(--amex-blue);
+            color: var(--amex-blue);
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .explore-card-btn:hover {
+            background-color: var(--amex-blue);
+            color: white;
+        }
+
+        /* Feature Boxes */
+        .feature-boxes {
+            margin: 50px 0;
+        }
+
+        .feature-box {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--amex-light-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--amex-blue);
+            font-size: 24px;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .feature-btn {
+            background-color: var(--amex-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        /* Anniversary Banner */
+        .anniversary-banner {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 50px 0;
+            position: relative;
+            height: 300px;
+        }
+
+        .anniversary-content {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            text-align: right;
+        }
+
+        .anniversary-logo {
+            background-color: var(--amex-blue);
+            padding: 15px 25px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .anniversary-title {
+            font-size: 36px;
+            font-weight: 300;
+            line-height: 1.2;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #f8f9fa;
+            padding: 50px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer-section {
+            margin-bottom: 30px;
+        }
+
+        .footer-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .footer-link {
+            display: block;
+            color: var(--amex-blue);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--amex-blue);
+            color: white;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--amex-dark-blue);
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .country-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Business Sidebar */
+        .business-sidebar {
+            background-color: var(--amex-gray);
+            padding: 20px;
+            height: fit-content;
+            display: none;
+        }
+
+        .business-sidebar.active {
+            display: block;
+        }
+
+        /* Refer Amex Banner */
+        .refer-banner {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect width="800" height="400" fill="%23333"/><circle cx="200" cy="200" r="100" fill="%23ff6b6b" opacity="0.3"/><circle cx="600" cy="150" r="80" fill="%234ecdc4" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            color: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            min-height: 350px;
+        }
+
+        .refer-content {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+        }
+
+        .refer-tag {
+            background-color: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .refer-title {
+            font-size: 36px;
+            font-weight: bold;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .refer-description {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .refer-btn {
+            background-color: white;
+            color: var(--amex-blue);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .refer-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .refer-terms {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 15px;
+        }
+
+        .refer-tagline {
+            position: absolute;
+            bottom: 30px;
+            left: 40px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .refer-tagline .script {
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        /* Carousel Controls */
+        .carousel-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 100px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .carousel-nav {
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-nav:hover {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+            margin: 0 15px;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: white;
+        }
+
+        .carousel-pause {
+            background: rgba(255,255,255,0.3);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Business Content */
+        .business-content {
+            display: none;
+        }
+
+        .business-content.active {
+            display: block;
+        }
+
+        /* Tab Content Container */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar, .business-sidebar {
+                margin-bottom: 20px;
+            }
+            
+            .banner-content {
+                left: 20px;
+            }
+            
+            .banner-title {
+                font-size: 22px;
+            }
+            
+            .anniversary-content {
+                right: 20px;
+            }
+            
+            .anniversary-title {
+                font-size: 28px;
+            }
+            
+            .refer-content {
+                max-width: 100%;
+            }
+            
+            .refer-title {
+                font-size: 28px;
+            }
+            
+            .carousel-controls {
+                position: relative;
+                bottom: auto;
+                right: auto;
+                justify-content: center;
+                margin-top: 20px;
+            }
+            
+            .refer-tagline {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                text-align: center;
+                margin-top: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                margin-bottom: 20px;
+            }
+            
+            .banner-content {
+                left: 20px;
+            }
+            
+            .banner-title {
+                font-size: 22px;
+            }
+            
+            .anniversary-content {
+                right: 20px;
+            }
+            
+            .anniversary-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-header">
+            <div class="container">
+                <div class="d-flex justify-content-end">
+                    <span>FDIC insured. Backed by the full faith and credit of the U.S. Government</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-header">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div class="logo me-4">
+                            <svg width="120" height="40" viewBox="0 0 120 40" fill="none">
+                                <rect width="120" height="40" fill="#006FCF"/>
+                                <text x="10" y="25" fill="white" font-family="Arial" font-weight="bold" font-size="14">AMERICAN EXPRESS</text>
+                            </svg>
+                        </div>
+                        <nav class="d-none d-md-flex">
+                            <a href="#" class="nav-link">My Account</a>
+                            <a href="#" class="nav-link">Cards</a>
+                            <a href="#" class="nav-link">Banking</a>
+                            <a href="#" class="nav-link">Travel</a>
+                            <a href="#" class="nav-link">Rewards & Benefits</a>
+                            <a href="#" class="nav-link">Business</a>
+                        </nav>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="fas fa-search" style="color: #666;"></i>
+                        <span style="color: var(--amex-blue); font-size: 14px;">Customer Service</span>
+                        <button class="login-btn" onclick="window.location.href='login.html'">Log In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-navigation">
+            <div class="container">
+                <button class="tab-nav-item active">Personal</button>
+                <button class="tab-nav-item">Business</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <!-- Personal Sidebar -->
+                <div class="sidebar" id="personalSidebar">
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Credit Cards</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">High Yield Savings</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Personal Loans</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Checking Account</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Business Sidebar -->
+                <div class="business-sidebar" id="businessSidebar">
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Business Cards</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Corporate Programs</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Payment Solutions</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Business Checking</div>
+                        </div>
+                    </a>
+                    
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Business Line of Credit</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Main Content Area -->
+            <div class="col-md-9">
+                <!-- Personal Content -->
+                <div class="main-content tab-content active" id="personalContent">
+                    <!-- Apply with Confidence Banner -->
+                    <div class="promo-banner">
+                        <div class="banner-content">
+                            <div class="banner-title">Apply with Confidence</div>
+                            <div class="banner-subtitle">See if you're approved for a Card without any credit score impact.</div>
+                            <button class="explore-btn">Explore Cards</button>
+                        </div>
+                        <div style="position: absolute; right: 20px; top: 20px; opacity: 0.3;">
+                            <i class="fas fa-building" style="font-size: 120px;"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Platinum Card Banner -->
+                    <div class="promo-banner platinum-banner">
+                        <div class="banner-content">
+                            <div class="banner-title">Platinum Card®</div>
+                            <div class="banner-title" style="font-size: 18px; margin-bottom: 15px;">There's Nothing Like It.</div>
+                            <div class="banner-subtitle">Unlock over $3,500 in annual value on select purchases with the Platinum Card.</div>
+                            <button class="explore-btn">Explore Now</button>
+                        </div>
+                        <div style="position: absolute; right: 40px; top: 50%; transform: translateY(-50%);">
+                            <div style="width: 80px; height: 120px; background: linear-gradient(45deg, #silver, #platinum); border-radius: 8px; opacity: 0.8;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- More to Explore Section -->
+                    <div class="explore-section">
+                        <h2 class="section-title">More to Explore</h2>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="explore-card">
+                                    <div style="height: 200px; background: linear-gradient(45deg, #ff6b6b, #ff8e8e); position: relative;">
+                                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+                                            <i class="fas fa-gift" style="font-size: 48px; margin-bottom: 10px;"></i>
+                                            <div>Gift Card</div>
+                                        </div>
+                                    </div>
+                                    <div class="explore-card-body">
+                                        <div class="explore-card-title">Find the perfect Gift Card. Terms apply.</div>
+                                        <button class="explore-card-btn">Explore Amex Gift Cards</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="explore-card">
+                                    <div style="height: 200px; background: linear-gradient(45deg, #4ecdc4, #44a08d); position: relative;">
+                                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+                                            <i class="fas fa-plane" style="font-size: 48px; margin-bottom: 10px;"></i>
+                                            <div>Travel</div>
+                                        </div>
+                                    </div>
+                                    <div class="explore-card-body">
+                                        <div class="explore-card-title">Get More When You Get Away.</div>
+                                        <button class="explore-card-btn">Explore Amex Travel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="explore-card">
+                                    <div style="height: 200px; background: linear-gradient(45deg, #667eea, #764ba2); position: relative;">
+                                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+                                            <i class="fas fa-star" style="font-size: 48px; margin-bottom: 10px;"></i>
+                                            <div>Experiences</div>
+                                        </div>
+                                    </div>
+                                    <div class="explore-card-body">
+                                        <div class="explore-card-title">Enjoy more at the events you love</div>
+                                        <button class="explore-card-btn">Explore Amex Experiences</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Feature Boxes -->
+                    <div class="feature-boxes">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="feature-box">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="feature-title">Places to Use Your Card</div>
+                                    <div class="feature-description">Check out businesses that accept Amex</div>
+                                    <button class="feature-btn">Explore Now</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="feature-box">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="feature-title">FICO® Score and Insights</div>
+                                    <div class="feature-description">Build Good Credit Habits with American Express® MyCredit Guide</div>
+                                    <button class="feature-btn">Enroll Now</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="feature-box">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-question-circle"></i>
+                                    </div>
+                                    <div class="feature-title">Customer Service</div>
+                                    <div class="feature-description">Browse the Help Center for answers to your most frequently asked questions.</div>
+                                    <button class="feature-btn">See all FAQs</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 175 Years Anniversary Banner -->
+                    <div class="anniversary-banner">
+                        <div style="position: absolute; left: 40px; top: 50%; transform: translateY(-50%);">
+                            <div style="width: 200px; height: 150px; background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 150\"><rect width=\"200\" height=\"150\" fill=\"%23333\"/><circle cx=\"100\" cy=\"75\" r=\"50\" fill=\"%23ff6b6b\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" fill=\"white\" font-size=\"14\">Happy People</text></svg>') center/cover;"></div>
+                        </div>
+                        <div class="anniversary-content">
+                            <div class="anniversary-logo">
+                                <span style="font-weight: bold; font-size: 18px;">AMEX</span>
+                                <span style="font-size: 24px; margin-left: 10px;">175</span>
+                                <div style="font-size: 12px;">YEARS</div>
+                            </div>
+                            <div class="anniversary-title">
+                                INSPIRED BY YOU<br>
+                                FOR 175 YEARS
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Content -->
+                <div class="main-content tab-content" id="businessContent">
+                    <!-- Refer Amex Banner -->
+                    <div class="refer-banner">
+                        <div class="refer-content">
+                            <div class="refer-tag">REFER AMEX</div>
+                            <h2 class="refer-title">Get Rewarded for Eligible Referrals</h2>
+                            <p class="refer-description">
+                                You can earn rewards after you refer a friend or business owner and they're approved and get the Card.
+                            </p>
+                            <button class="refer-btn">Refer Now</button>
+                            <div class="refer-terms">Terms, cap & eligibility apply</div>
+                        </div>
+                        <div class="refer-tagline">
+                            DON'T <span class="script">do business</span> WITHOUT IT®
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="carousel-nav">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div class="carousel-dots">
+                                <div class="carousel-dot"></div>
+                                <div class="carousel-dot"></div>
+                                <div class="carousel-dot active"></div>
+                                <div class="carousel-dot"></div>
+                            </div>
+                            <button class="carousel-nav">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <button class="carousel-pause">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Business Feature Boxes -->
+                    <div class="feature-boxes">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="feature-box">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <div class="feature-title">Business Credit Cards</div>
+                                    <div class="feature-description">Explore our range of business credit cards designed for your company's needs</div>
+                                    <button class="feature-btn">Explore Cards</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="feature-box">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-handshake"></i>
+                                    </div>
+                                    <div class="feature-title">Corporate Programs</div>
+                                    <div class="feature-description">Comprehensive solutions for large organizations and enterprises</div>
+                                    <button class="feature-btn">Learn More</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="feature-box">
+                                    <div class="feature-icon">
+                                        <i class="fas fa-chart-pie"></i>
+                                    </div>
+                                    <div class="feature-title">Business Solutions</div>
+                                    <div class="feature-description">Payment solutions and financial tools to grow your business</div>
+                                    <button class="feature-btn">Discover More</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Explore Section -->
+                    <div class="explore-section">
+                        <h2 class="section-title">Business Solutions</h2>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="explore-card">
+                                    <div style="height: 200px; background: linear-gradient(45deg, #2196F3, #21CBF3); position: relative;">
+                                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+                                            <i class="fas fa-calculator" style="font-size: 48px; margin-bottom: 10px;"></i>
+                                            <div>Expense Management</div>
+                                        </div>
+                                    </div>
+                                    <div class="explore-card-body">
+                                        <div class="explore-card-title">Streamline your business expenses with powerful tools</div>
+                                        <button class="explore-card-btn">Explore Solutions</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="explore-card">
+                                    <div style="height: 200px; background: linear-gradient(45deg, #4CAF50, #45a049); position: relative;">
+                                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+                                            <i class="fas fa-users" style="font-size: 48px; margin-bottom: 10px;"></i>
+                                            <div>Employee Benefits</div>
+                                        </div>
+                                    </div>
+                                    <div class="explore-card-body">
+                                        <div class="explore-card-title">Enhance your employee experience with exclusive benefits</div>
+                                        <button class="explore-card-btn">Learn More</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="explore-card">
+                                    <div style="height: 200px; background: linear-gradient(45deg, #FF9800, #F57C00); position: relative;">
+                                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+                                            <i class="fas fa-globe" style="font-size: 48px; margin-bottom: 10px;"></i>
+                                            <div>Global Payments</div>
+                                        </div>
+                                    </div>
+                                    <div class="explore-card-body">
+                                        <div class="explore-card-title">Accept payments worldwide with our global network</div>
+                                        <button class="explore-card-btn">Get Started</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <div class="footer-title">About</div>
+                        <a href="#" class="footer-link">About American Express</a>
+                        <a href="#" class="footer-link">Newsroom</a>
+                        <a href="#" class="footer-link">Investor Relations</a>
+                        <a href="#" class="footer-link">Careers</a>
+                        <a href="#" class="footer-link">Global Network</a>
+                        <a href="#" class="footer-link">Contact Us</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <div class="footer-title">Products & Services</div>
+                        <a href="#" class="footer-link">Credit Cards</a>
+                        <a href="#" class="footer-link">Business Credit Cards</a>
+                        <a href="#" class="footer-link">Corporate Programs</a>
+                        <a href="#" class="footer-link">View All Gift Cards</a>
+                        <a href="#" class="footer-link">Savings Accounts & CDs</a>
+                        <a href="#" class="footer-link">Download the App</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <div class="footer-title">Links You May Like</div>
+                        <a href="#" class="footer-link">Membership Rewards</a>
+                        <a href="#" class="footer-link">FICO® Score and Insights</a>
+                        <a href="#" class="footer-link">CreditSecure®</a>
+                        <a href="#" class="footer-link">Accept Amex Cards</a>
+                        <a href="#" class="footer-link">Refer A Friend</a>
+                        <a href="#" class="footer-link">SpendSmart®</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="footer-section">
+                        <div class="footer-title">Additional Information</div>
+                        <a href="#" class="footer-link">Credit Intel – Financial Education Center</a>
+                        <a href="#" class="footer-link">Supplier Code of Conduct</a>
+                        <a href="#" class="footer-link">Credit Score 101</a>
+                        <a href="#" class="footer-link">Frequently Asked Questions</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div style="font-size: 18px; font-weight: bold; color: var(--amex-blue); margin-bottom: 20px;">
+                        AMERICAN EXPRESS
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="country-selector">
+                        <i class="fas fa-flag-usa"></i>
+                        <span>United States</span>
+                        <a href="#" style="color: var(--amex-blue); text-decoration: none; font-size: 14px;">Change Country</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="d-flex flex-wrap gap-3 mb-3">
+                            <a href="#" class="footer-link">Terms of Service</a>
+                            <a href="#" class="footer-link">Privacy Center</a>
+                            <a href="#" class="footer-link">Do Not Sell or Share My Personal Information</a>
+                            <a href="#" class="footer-link">AdChoices</a>
+                            <a href="#" class="footer-link">Security Center</a>
+                            <a href="#" class="footer-link">Card Agreements</a>
+                            <a href="#" class="footer-link">Servicemember Benefits</a>
+                            <a href="#" class="footer-link">Site Map</a>
+                        </div>
+                        <p>All users of our online services are subject to our Privacy Statement and agree to be bound by the Terms of Service. Please review.</p>
+                        <p>© 2025 American Express. All rights reserved</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Interactive JavaScript Features
+        
+        // Tab Navigation
+        document.querySelectorAll('.tab-nav-item').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabName = this.textContent.trim().toLowerCase();
+                
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab-nav-item').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Hide all content and sidebars
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById('personalSidebar').style.display = 'none';
+                document.getElementById('businessSidebar').style.display = 'none';
+                
+                // Show appropriate content and sidebar
+                if (tabName === 'personal') {
+                    document.getElementById('personalContent').classList.add('active');
+                    document.getElementById('personalSidebar').style.display = 'block';
+                } else if (tabName === 'business') {
+                    document.getElementById('businessContent').classList.add('active');
+                    document.getElementById('businessSidebar').style.display = 'block';
+                }
+                
+                // Add transition effect
+                const activeContent = document.querySelector('.tab-content.active');
+                if (activeContent) {
+                    activeContent.style.opacity = '0';
+                    setTimeout(() => {
+                        activeContent.style.opacity = '1';
+                    }, 50);
+                }
+            });
+        });
+        
+        // Carousel functionality for business page
+        let currentSlide = 2; // Start with 3rd slide active (as shown in design)
+        const totalSlides = 4;
+        
+        function updateCarouselDots() {
+            document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        document.querySelector('.carousel-nav:first-child')?.addEventListener('click', function() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarouselDots();
+        });
+        
+        document.querySelector('.carousel-nav:last-child')?.addEventListener('click', function() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarouselDots();
+        });
+        
+        // Pause/Play carousel
+        let carouselPaused = false;
+        document.querySelector('.carousel-pause')?.addEventListener('click', function() {
+            carouselPaused = !carouselPaused;
+            const icon = this.querySelector('i');
+            if (carouselPaused) {
+                icon.className = 'fas fa-play';
+            } else {
+                icon.className = 'fas fa-pause';
+            }
+        });
+        
+        // Auto-advance carousel (if not paused)
+        setInterval(() => {
+            if (!carouselPaused) {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateCarouselDots();
+            }
+        }, 5000);
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add hover effects to cards
+        document.querySelectorAll('.explore-card, .feature-box').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.transition = 'all 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Button click animations
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Add ripple animation CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            
+            .sidebar-item {
+                transition: all 0.3s ease;
+            }
+            
+            .sidebar-item:hover {
+                transform: translateX(5px);
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Mobile menu toggle (for smaller screens)
+        function createMobileMenu() {
+            const mobileMenuBtn = document.createElement('button');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            mobileMenuBtn.className = 'btn btn-outline-primary d-md-none';
+            mobileMenuBtn.style.marginRight = '10px';
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                const nav = document.querySelector('.main-header nav');
+                if (nav.style.display === 'none' || nav.style.display === '') {
+                    nav.style.display = 'block';
+                    nav.style.position = 'absolute';
+                    nav.style.top = '100%';
+                    nav.style.left = '0';
+                    nav.style.right = '0';
+                    nav.style.backgroundColor = 'white';
+                    nav.style.padding = '20px';
+                    nav.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                    nav.style.flexDirection = 'column';
+                } else {
+                    nav.style.display = 'none';
+                }
+            });
+            
+            document.querySelector('.main-header .d-flex.align-items-center:last-child').prepend(mobileMenuBtn);
+        }
+        
+        // Initialize mobile menu
+        if (window.innerWidth < 768) {
+            createMobileMenu();
+        }
+        
+        // Window resize handler
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 768) {
+                const nav = document.querySelector('.main-header nav');
+                nav.style.display = '';
+                nav.style.position = '';
+                nav.style.top = '';
+                nav.style.left = '';
+                nav.style.right = '';
+                nav.style.backgroundColor = '';
+                nav.style.padding = '';
+                nav.style.boxShadow = '';
+                nav.style.flexDirection = '';
+            }
+        });
+        
+        // Console log for semester project
+        console.log('American Express Website Clone - Semester Project');
+        console.log('Features: Responsive Design, Interactive Elements, Modern CSS');
+        console.log('Technologies: HTML5, CSS3, Bootstrap 5, JavaScript, Font Awesome');
+        console.log('Login page: login.html - Connected via header navigation');
+    </script>
+</body>
+</html>
